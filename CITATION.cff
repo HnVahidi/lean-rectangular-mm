@@ -2,7 +2,14 @@ cff-version: 1.2.0
 type: software
 title: A Lean 4 formalization of Rectangular Matrix Multiplication in the Low-Bandwidth Model
 message: Please cite this formalization and cite the paper for its mathematical results.
+version: 1.0.0
 authors:
+  - family-names: Gupta
+    given-names: Chetan
+    orcid: https://orcid.org/0000-0002-0727-160X
+  - family-names: Suomela
+    given-names: Jukka
+    orcid: https://orcid.org/0000-0001-6117-8089
   - family-names: Vahidi
     given-names: Hossein
     orcid: https://orcid.org/0000-0002-0040-1213
@@ -20,7 +27,7 @@ abstract: |-
 
   We study rectangular matrix multiplication in the low-bandwidth model of distributed computing. There are n computers; initially the input matrices are distributed evenly between computers, and in each communication round every computer can send and receive at most one O(log n)-bit message. Eventually each computer must output its designated part of the product matrix.
 
-  While prior work has focused primarily on square n × n multiplication under various sparsity assumptions, we study rectangular instances with no sparsity assumption. We denote by ⟨a,b,c⟩ the task of multiplying an a× b matrix by a b× c matrix in this model. We concentrate on two natural aspect ratios, ⟨n,d,n⟩ and ⟨d,n,d⟩, for d ≤ n, and we study how the round complexity depends on n and d.
+  While prior work has focused primarily on square n × n multiplication under various sparsity assumptions, we study rectangular instances with no sparsity assumption. We denote by ⟨a,b,c⟩ the task of multiplying an a × b matrix by a b × c matrix in this model. We concentrate on two natural aspect ratios, ⟨n,d,n⟩ and ⟨d,n,d⟩, for d ≤ n, and we study how the round complexity depends on n and d.
 
   When d → n, both ⟨n,d,n⟩ and ⟨d,n,d⟩ approach ⟨n,n,n⟩, which is the usual task of multiplying square matrices. If we consider multiplication over semirings, the current best upper bound in that case is O(n^(4/3)) rounds, and there is a trivial unconditional lower bound of Ω(n).
 
