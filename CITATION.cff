@@ -3,6 +3,9 @@ type: software
 title: A Lean 4 formalization of Rectangular Matrix Multiplication in the Low-Bandwidth Model
 message: Please cite this formalization and cite the paper for its mathematical results.
 version: 1.0.0
+date-released: '2026-12-03'
+commit: b0d4968b64e2e95fb8f08997b6ccbcc2c8b8c907
+doi: 10.5281/zenodo.24771112
 authors:
   - family-names: Gupta
     given-names: Chetan

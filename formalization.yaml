@@ -4,6 +4,7 @@ project:
   name: "A Lean 4 formalization of Rectangular Matrix Multiplication in the Low-Bandwidth Model"
   description: "Deterministic distributed algorithms and round lower bounds for rectangular matrix multiplication."
   version: "1.0.0"
+  doi: 10.5281/zenodo.24771112
   authors: ["Chetan Gupta", "Jukka Suomela", "Hossein Vahidi"]
   responsible_maintainers: ["Hossein Vahidi"]
   license: "Apache-2.0"

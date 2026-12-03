@@ -35,7 +35,7 @@ The project pins its Lean version and dependencies. See the [verification guide]
 
 ## Citation and licence
 
-Cite the paper for the mathematical results and this repository for the formalization. Citation metadata is provided in [CITATION.cff](CITATION.cff).
+Cite the paper for the mathematical results and the [archived release](https://doi.org/10.5281/zenodo.24771112) for this version of the formalization. The [all-versions DOI](https://doi.org/10.5281/zenodo.24771111) links to the latest archive. Citation metadata is provided in [CITATION.cff](CITATION.cff).
 
 Code and project documentation outside `paper/` use [Apache-2.0](LICENSE), subject to the [third-party notices](docs/THIRD_PARTY.md). The manuscript has [separate rights](paper/LICENSE).
 
