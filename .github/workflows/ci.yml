@@ -1,0 +1,125 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PALOMAR_REVISION: 14aa8d6b3c2f14a8540605e37144560b9a00e7e7
+
+jobs:
+  source-and-metadata:
+    name: Check source requirements and pinned Palomar metadata contract
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.11.10"
+      - name: Exercise audit rejection paths and historical wrapper tests
+        run: python3 -m unittest discover -s scripts/tests -v
+      - name: Check source hygiene, module headers and size limits
+        run: python3 scripts/check_sources.py
+      - name: Install hash-pinned metadata parser
+        run: python3 -m pip install --require-hashes -r scripts/palomar-requirements.txt
+      - name: Fetch exact public validator
+        run: |
+          git init "$RUNNER_TEMP/palomar-submission"
+          git -C "$RUNNER_TEMP/palomar-submission" remote add origin https://github.com/PalomarRegistry/PalomarSubmission.git
+          git -C "$RUNNER_TEMP/palomar-submission" fetch --depth 1 origin "$PALOMAR_REVISION"
+          git -C "$RUNNER_TEMP/palomar-submission" checkout --detach FETCH_HEAD
+      - name: Validate metadata and exact upstream source requirements without submitting
+        run: python3 scripts/validate_metadata.py --palomar-checkout "$RUNNER_TEMP/palomar-submission" --check-sources
+
+  proofs:
+    name: Lean build and selected axiom closures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check source requirements before builds
+        run: python3 scripts/check_sources.py
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          auto-config: false
+          build: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Fetch only imported Mathlib modules
+        run: python3 scripts/cache_mathlib.py
+      - name: Build all project targets
+        run: lake build
+      - name: Audit every selected Solution declaration
+        run: python3 scripts/audit_axioms.py --output .lake/axiom-audit.json
+      - name: Retain axiom report
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: axiom-audit-${{ github.sha }}
+          path: .lake/axiom-audit.json
+          if-no-files-found: error
+          retention-days: 30
+
+  comparator:
+    name: Strict Comparator, NanoDa and con-ron replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Make room on the disposable hosted runner
+        run: |
+          if [ "${RUNNER_ENVIRONMENT:-}" = "github-hosted" ]; then
+            sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc
+          fi
+          df -h /
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check source requirements before builds
+        run: python3 scripts/check_sources.py
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          build: false
+          auto-config: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Fetch the pinned upstream Bubblewrap installer
+        run: |
+          git init "$RUNNER_TEMP/palomar-submission"
+          git -C "$RUNNER_TEMP/palomar-submission" remote add origin https://github.com/PalomarRegistry/PalomarSubmission.git
+          git -C "$RUNNER_TEMP/palomar-submission" fetch --depth 1 origin "$PALOMAR_REVISION"
+          git -C "$RUNNER_TEMP/palomar-submission" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/palomar-submission" rev-parse HEAD)" = "$PALOMAR_REVISION"
+      - name: Build authenticated Bubblewrap 0.12.0
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq meson ninja-build libcap-dev pkg-config >/dev/null
+          bash "$RUNNER_TEMP/palomar-submission/scripts/install_bwrap.sh" "$RUNNER_TEMP/bwrap-bin"
+          echo "$RUNNER_TEMP/bwrap-bin" >> "$GITHUB_PATH"
+      - name: Run strict independent verification
+        run: |
+          set -o pipefail
+          mkdir -p .lake
+          bash scripts/verify-comparator.sh 2>&1 | tee .lake/comparator.log
+      - name: Retain checker log and tool provenance
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: comparator-${{ github.sha }}
+          path: |
+            .lake/comparator.log
+            .lake/comparator-provenance.json
+          if-no-files-found: warn
+          retention-days: 30

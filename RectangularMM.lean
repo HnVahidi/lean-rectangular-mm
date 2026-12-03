@@ -1,0 +1,29 @@
+module
+
+public import RectangularMM.Algebra
+public import RectangularMM.Coloring
+public import RectangularMM.Communication
+public import RectangularMM.Counting
+public import RectangularMM.Exposure
+public import RectangularMM.LocalProtocol
+public import RectangularMM.PolynomialExposure
+public import RectangularMM.DistributedLowerBound
+public import RectangularMM.StaticRouting
+public import RectangularMM.CanonicalDND
+public import RectangularMM.DNDPlacement
+
+public import RectangularMM.MainUpperBounds
+public import RectangularMM.MainLowerBounds
+public import RectangularMM.ConditionalFamilies
+public import RectangularMM.ConditionalReindex
+public import RectangularMM.ConditionalNDNAlgebra
+public import RectangularMM.SquareResizing
+public import RectangularMM.DimensionReindex
+public import RectangularMM.PaperRouting
+public import RectangularMM.MainRouting
+public import RectangularMM.LabelFreeRouting
+public import RectangularMM.LabelFreeSorting
+public import RectangularMM.CommunicationBits
+public import RectangularMM.NDNCompression
+
+@[expose] public section

@@ -1,0 +1,46 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RectangularMM.DNDUpperLayout.count_pos",
+    "RectangularMM.CommunicationBits.bit_count_round_bound",
+    "RectangularMM.distinct_neighbor_coloring",
+    "RectangularMM.LabelFreeRouting.exists_routing_program",
+    "RectangularMM.ndn_algorithm_family_lower_bound",
+    "RectangularMM.dnd_algorithm_family_lower_bound",
+    "RectangularMM.square_algorithm_family_lower_bound",
+    "RectangularMM.ndn_block_algorithm_exists",
+    "RectangularMM.MainUpperBounds.ndn_semiring_algorithm_exists",
+    "RectangularMM.MainUpperBounds.ndn_three_branch_algorithm_exists",
+    "RectangularMM.MainUpperBounds.dnd_algorithm_exists",
+    "RectangularMM.ConditionalBounds.dnd_family_lower_bound",
+    "RectangularMM.ConditionalBounds.dnd_family_saving",
+    "RectangularMM.ConditionalBounds.dnd_no_polynomial_saving",
+    "RectangularMM.LabelFreeSorting.exists_word_program",
+    "RectangularMM.MainRouting.online_redistribution_exists",
+    "RectangularMM.NDNCompression.packed_algorithm_exists",
+    "RectangularMM.ConditionalBounds.ndn_family_lower_bound",
+    "RectangularMM.ConditionalBounds.ndn_family_saving_rounded_power"
+  ],
+  "definition_names": [
+    "RectangularMM.ModelSignatures.CanonicalDND_LegalRound_constructor",
+    "RectangularMM.ModelSignatures.Network_Program_constructor",
+    "RectangularMM.ModelSignatures.Network_Program_Execution_constructor",
+    "RectangularMM.ModelSignatures.MatrixAlgorithm_constructor",
+    "RectangularMM.ModelSignatures.NDNAlgorithmInstance_constructor",
+    "RectangularMM.ModelSignatures.DNDAlgorithmInstance_constructor",
+    "RectangularMM.ModelSignatures.DNDUpperBound_SquarePrimitive_constructor",
+    "RectangularMM.ModelSignatures.DNDUpperBound_VectorAggregationPrimitive_constructor",
+    "RectangularMM.ModelSignatures.SortingProtocol_Layer_constructor",
+    "RectangularMM.ModelSignatures.NDNReduction_Oracle_constructor",
+    "RectangularMM.ModelSignatures.DNDReduction_Oracle_constructor",
+    "RectangularMM.ModelSignatures.ConditionalBounds_SquareProgram_constructor",
+    "RectangularMM.ModelSignatures.ConditionalBounds_DNDInstance_constructor",
+    "RectangularMM.ModelSignatures.ConditionalBounds_NDNInstance_constructor"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

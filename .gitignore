@@ -1,0 +1,15 @@
+/.lake
+/.elan/
+/.cache/
+/work/
+/build/
+*.olean
+*.ilean
+*.trace
+*.log
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# Deliberately retained audit evidence; ordinary build logs stay ignored.
+!docs/audits/evidence/**/*.log
